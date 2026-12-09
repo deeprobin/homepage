@@ -1,6 +1,6 @@
 import type { JSX } from "solid-js";
 import "./style.scss";
-import { HoverCard } from "@kobalte/core";
+import { HoverCard } from "@kobalte/core/hover-card";
 
 export interface SkillProps {
     icon: JSX.Element;
@@ -9,7 +9,7 @@ export interface SkillProps {
 }
 
 export const Skill = (props: SkillProps) => <div class="skill">
-    <HoverCard.Root>
+    <HoverCard>
         <HoverCard.Trigger class="skill-root">
             <div class="skill-icon">{props.icon}</div>
             <div class="skill-title">{props.title}</div>
@@ -21,5 +21,5 @@ export const Skill = (props: SkillProps) => <div class="skill">
                 <div class="skill-children">{props.children}</div>
             </HoverCard.Content>
         </HoverCard.Portal>
-    </HoverCard.Root>
+    </HoverCard>
 </div>

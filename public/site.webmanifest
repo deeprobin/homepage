@@ -1,0 +1,13 @@
+{
+  "name": "Robin Lindner",
+  "short_name": "Robin Lindner",
+  "description": "Personal homepage of Robin Lindner, software developer and founder of Lindner IT.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0093e7",
+  "icons": [
+    { "src": "/images/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

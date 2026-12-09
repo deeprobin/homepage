@@ -1,0 +1,6 @@
+# pnpm only runs install scripts of dependencies listed here.
+allowBuilds:
+  '@parcel/watcher': true
+  sharp: true
+  '@firebase/util': false
+  protobufjs: false

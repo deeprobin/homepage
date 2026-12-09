@@ -7,6 +7,7 @@ export const CompanyBlock = () => <Block
     title="Lindner IT"
     button="View website"
     href="https://lindnerit.io"
+    external
     rightContainer={<img src="/images/lindnerit.svg" alt="Lindner IT Branding" height="253" width="926" />}
 >
     <p>

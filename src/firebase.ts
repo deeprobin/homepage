@@ -1,11 +1,9 @@
-// Import the functions you need from the SDKs you need
+import { type FirebaseOptions, initializeApp } from "firebase/app";
+import { initializePerformance } from "firebase/performance";
+import { performanceCookiesEnabledAtom } from "./local-storage";
 
-import { FirebaseOptions, initializeApp } from "firebase/app";
-import { getPerformance } from "firebase/performance";
-import { performanceCookiesEnabledAtom } from './local-storage';
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// Public Firebase web configuration. These values identify the project and are not secrets.
+// See https://firebase.google.com/docs/projects/api-keys
 const firebaseConfig: FirebaseOptions = {
     apiKey: "AIzaSyCUd3Va9qvnv0TDtn1fGVoNmKhHGFh1Y9A",
     authDomain: "website-17fc7.firebaseapp.com",
@@ -13,45 +11,35 @@ const firebaseConfig: FirebaseOptions = {
     storageBucket: "website-17fc7.appspot.com",
     messagingSenderId: "159365300949",
     appId: "1:159365300949:web:38df18ee6e3a3bc6a9185c",
-    measurementId: "G-C7GD5ZZQ8T"
+    measurementId: "G-C7GD5ZZQ8T",
 };
 
+const app = initializeApp(firebaseConfig, { automaticDataCollectionEnabled: false });
+const performance = initializePerformance(app, { dataCollectionEnabled: false, instrumentationEnabled: false });
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-let analyticsImported = false;
+let analyticsStarted = false;
 
-if (performanceCookiesEnabledAtom.get()) {
-    await import("firebase/analytics");
-    analyticsImported = true;
-    app.automaticDataCollectionEnabled = true;
-    console.info("Since performance cookies are enabled, Google Analytics integration has been enabled for Firebase.");
-} else {
-    app.automaticDataCollectionEnabled = false;
-    console.info("Since performance cookies are disabled, Google Analytics integration has been disabled for Firebase.");
+async function startAnalytics(): Promise<void> {
+    const { getAnalytics, isSupported } = await import("firebase/analytics");
+    if (!(await isSupported())) {
+        console.info("Google Analytics is not supported in this browser.");
+        return;
+    }
+    getAnalytics(app);
+    analyticsStarted = true;
+    console.info("Performance cookies are enabled: Google Analytics has been started.");
 }
 
-performanceCookiesEnabledAtom.subscribe(value => {
-    if (value) {
-        import("firebase/analytics").then(() => {
-            analyticsImported = true;
-            app.automaticDataCollectionEnabled = true;
-            console.info("Since performance cookies are enabled, Google Analytics integration has been enabled for Firebase.");
-        });
-    } else if (analyticsImported) {
+// `subscribe` fires immediately with the current value and again on every change.
+performanceCookiesEnabledAtom.subscribe((enabled) => {
+    app.automaticDataCollectionEnabled = enabled;
+    performance.dataCollectionEnabled = enabled;
+    performance.instrumentationEnabled = enabled;
+
+    if (enabled && !analyticsStarted) {
+        void startAnalytics();
+    } else if (!enabled && analyticsStarted) {
+        // Analytics cannot be torn down at runtime; reload so it is not initialised again.
         location.reload();
     }
 });
-
-const performance = getPerformance(app);
-
-
-if (performanceCookiesEnabledAtom.get()) {
-    performance.dataCollectionEnabled = true;
-    performance.instrumentationEnabled = true;
-    console.info("Since performance cookies are enabled, Performance Analysis & Crashlytics has been enabled for Firebase.")
-} else {
-    performance.dataCollectionEnabled = false;
-    performance.instrumentationEnabled = false;
-    console.info("Since performance cookies are disabled, Performance Analysis & Crashlytics has been disabled for Firebase.")
-}

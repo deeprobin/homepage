@@ -28,13 +28,13 @@
 }
 
 .block-comment {
-  font-family: "Open Sans";
+  font-family: "Open Sans", sans-serif;
   font-weight: 300;
   margin-bottom: 0;
 }
 
 .block-title {
-  font-family: "Sarabun";
+  font-family: "Sarabun", sans-serif;
   font-size: 32pt;
   font-weight: 600;
   margin-top: 0;
@@ -42,7 +42,6 @@
 }
 
 .block-button {
-  margin-top: 0;
   display: flex;
   flex-direction: row;
   gap: 0.5rem;
@@ -82,7 +81,7 @@
   }
 
   .block-title {
-    font-family: "Sarabun";
+    font-family: "Sarabun", sans-serif;
     font-size: 28pt;
     font-weight: 600;
     margin-top: 0;

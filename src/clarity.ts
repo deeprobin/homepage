@@ -1,31 +1,26 @@
 import { clarity } from "clarity-js";
-import { functionalCookiesEnabledAtom } from './local-storage';
+import { functionalCookiesEnabledAtom } from "./local-storage";
 
-if (functionalCookiesEnabledAtom.get()) {
-    clarity.consent();
-    clarity.start({
-        projectId: "h720d1oanw",
-        upload: "https://m.clarity.ms/collect",
-        track: true,
-        content: true
-    });
-    console.info("Since functional cookies are enabled, Microsoft Clarity has been enabled.")
-}
-else {
-    console.info("Since functional cookies are disabled, Microsoft Clarity has not been enabled.")
-}
+const CLARITY_CONFIG = {
+    projectId: "h720d1oanw",
+    upload: "https://m.clarity.ms/collect",
+    track: true,
+    content: true,
+};
 
-functionalCookiesEnabledAtom.subscribe(value => {
-    if (value) {
+let started = false;
+
+// `subscribe` fires immediately with the current value and again on every change.
+functionalCookiesEnabledAtom.subscribe((enabled) => {
+    if (enabled && !started) {
         clarity.consent();
-        clarity.start({
-            projectId: "h720d1oanw",
-            upload: "https://m.clarity.ms/collect",
-            track: true,
-            content: true
-        });
-        console.info("Since functional cookies are enabled, Microsoft Clarity has been enabled.")
-    } else {
+        clarity.start(CLARITY_CONFIG);
+        started = true;
+        console.info("Functional cookies are enabled: Microsoft Clarity has been started.");
+    } else if (!enabled && started) {
+        clarity.consent(false);
         clarity.stop();
+        started = false;
+        console.info("Functional cookies are disabled: Microsoft Clarity has been stopped.");
     }
 });

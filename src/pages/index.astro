@@ -30,13 +30,29 @@ metaBuilder.keywords([
   "Bad Mergentheim",
   "Holzbronn",
 ]);
-metaBuilder.revisedAt(new Date());
-let siteUrl = new URL(Astro.url.pathname, Astro.site);
+metaBuilder.image(new URL("/images/portrait_square.jpg", Astro.site));
+const siteUrl = new URL("/", Astro.site).toString();
 metaBuilder.jsonld({
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Robin Lindner",
-  url: siteUrl.toString(),
+  url: siteUrl,
+});
+metaBuilder.jsonld({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Robin Lindner",
+  url: siteUrl,
+  image: new URL("/images/portrait_square.jpg", Astro.site).toString(),
+  jobTitle: "Software Developer",
+  worksFor: { "@type": "Organization", name: "Lindner IT", url: "https://lindnerit.io" },
+  sameAs: [
+    "https://www.linkedin.com/in/deeprobin/",
+    "https://www.xing.com/profile/Robin_Lindner10/",
+    "https://x.com/_DeepRobin",
+    "https://github.com/deeprobin",
+    "https://stackoverflow.com/users/7600021/robin-lindner",
+  ],
 });
 
 const meta = metaBuilder.create();

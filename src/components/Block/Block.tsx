@@ -1,7 +1,7 @@
-import { Link } from "@kobalte/core";
+import { Link } from "@kobalte/core/link";
 import "./style.scss";
 import { JSX, Show, splitProps } from "solid-js";
-import { ArrowRight } from "lucide-solid";
+import { ArrowRightIcon } from "lucide-solid";
 
 export interface BlockProps extends JSX.HTMLAttributes<HTMLElement> {
     comment?: string;
@@ -11,29 +11,37 @@ export interface BlockProps extends JSX.HTMLAttributes<HTMLElement> {
     button?: string;
     href: string;
     rtl?: boolean;
+    /** Opens the link in a new tab. */
+    external?: boolean;
 }
 
 export const Block = (props: BlockProps) => {
-    const [localProps, otherProps] = splitProps(props, ["href", "children", "button", "class", "comment", "title"])
+    const [localProps, otherProps] = splitProps(props, ["href", "children", "button", "class", "comment", "title", "external", "rightContainer", "rtl"])
 
-    let blockContents = <div class="block-contents">
+    const blockContents = <div class="block-contents">
         <div>
             <div class="block-comment">{localProps.comment}</div>
             <h2 class="block-title">{localProps.title}</h2>
             <div class="block-children">{localProps.children}</div>
         </div>
-        <Link.Root class="block-button" href={localProps.href} title={localProps.button ?? ""} rel="prefetch" target="_blank">
+        <Link
+            class="block-button"
+            href={localProps.href}
+            title={localProps.button ?? ""}
+            target={localProps.external ? "_blank" : undefined}
+            rel={localProps.external ? "noopener" : undefined}
+        >
             <div>{localProps.button}</div>
-            <ArrowRight size={20} />
-        </Link.Root>
+            <ArrowRightIcon size={20} />
+        </Link>
     </div>;
 
-    let imageContainer = <div class="block-image-container">
-        {props.rightContainer}
+    const imageContainer = <div class="block-image-container">
+        {localProps.rightContainer}
     </div>;
 
     return <section class={`block${localProps.class ? ` ${localProps.class}` : ""}`} {...otherProps}>
-        <Show when={props.rtl} fallback={<>
+        <Show when={localProps.rtl} fallback={<>
             {blockContents}
             {imageContainer}
         </>}>
