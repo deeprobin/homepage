@@ -1,0 +1,27 @@
+# Robin Lindner
+
+> Personal homepage of Robin Lindner, a software developer from Baden-Württemberg, Germany, and founder of Lindner IT (https://lindnerit.io), a company offering custom software, mobile app and web development.
+
+## Pages
+
+- [Home](https://deeprobin.de/): Introduction, company, skills and technologies
+- [Vita](https://deeprobin.de/vita/): Professional experience, voluntary work and education
+
+## Profile
+
+- Founder and Software Developer, Lindner IT (since February 2023)
+- Software Developer, Würth Industrie Service GmbH & Co. KG (apprenticeship 2020–2023, developer since February 2023)
+- Open-source contributor to the .NET runtime and Base Class Library (.NET Foundation)
+- IT Specialist for Application Development (Fachinformatiker für Anwendungsentwicklung), IHK certified, 2023
+- Technologies: Astro, SolidJS, TypeScript, Rust, C#/.NET
+
+## Contact
+
+- Email: info@lindnerit.io
+- GitHub: https://github.com/deeprobin
+- LinkedIn: https://www.linkedin.com/in/deeprobin/
+
+## Legal
+
+- [Legal details](https://lindnerit.io/legal-details)
+- [Privacy policy](https://lindnerit.io/privacy-policy)

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!pnpm-lock.yaml", "!dist", "!.astro", "!public/**/*.svg"]
+    "includes": ["**", "!pnpm-lock.yaml", "!dist", "!.astro", "!public/**/*.svg", "!**/*.md"]
   },
   "formatter": {
     "enabled": true,

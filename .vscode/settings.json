@@ -1,0 +1,5 @@
+{
+  "editor.defaultFormatter": "biomejs.biome",
+  "[astro]": { "editor.defaultFormatter": "astro-build.astro-vscode" },
+  "[scss]": { "editor.defaultFormatter": "biomejs.biome" }
+}

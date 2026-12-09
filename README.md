@@ -1,47 +1,52 @@
-# Astro Starter Kit: Minimal
+# deeprobin.de
 
+Personal homepage of Robin Lindner – <https://deeprobin.de>.
+
+Built with [Astro](https://astro.build) and [SolidJS](https://www.solidjs.com) islands
+([Kobalte](https://kobalte.dev) for accessible UI primitives), deployed to Firebase Hosting.
+
+## Requirements
+
+- Node.js 24 (see `.nvmrc`)
+- pnpm (version pinned via `packageManager`; `corepack enable` picks it up)
+
+## Commands
+
+| Command         | Action                                   |
+| :-------------- | :--------------------------------------- |
+| `pnpm install`  | Install dependencies                     |
+| `pnpm dev`      | Start the dev server at `localhost:4321` |
+| `pnpm lint`     | Lint and format check with Biome         |
+| `pnpm lint:fix` | Apply Biome fixes and formatting         |
+| `pnpm check`    | Type-check with `astro check`            |
+| `pnpm build`    | Build the static site into `./dist/`     |
+| `pnpm preview`  | Preview the production build locally     |
+| `pnpm verify`   | `lint` + `check` + `build` (same as CI)  |
+
+## Project structure
+
+```text
+public/                 static files (favicons, images, robots.txt, llms.txt, manifest)
+src/
+├── assets/             images processed by astro:assets
+├── components/         Solid components, one folder per component (+ style.scss)
+├── layouts/            MinimalLayout.astro (head, cookie dialog, tracking)
+├── pages/              routes: index.astro, vita.astro
+├── firebase.ts         Firebase Analytics/Performance (consent-gated)
+├── clarity.ts          Microsoft Clarity (consent-gated)
+├── local-storage.ts    persisted cookie-consent state
+└── meta.ts             MetaBuilder for SEO metadata
 ```
-npm create astro@latest -- --template minimal
-```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+## CI/CD
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- `.github/workflows/ci.yml` – lint, type-check and build on every push and pull request.
+- `.github/workflows/firebase-hosting-pull-request.yml` – preview deployment for pull requests.
+- `.github/workflows/firebase-hosting-merge.yml` – production deployment on pushes to `main`.
+- Dependabot keeps npm packages and GitHub Actions up to date.
 
-## 🚀 Project Structure
+## AI agents
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:3000`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`AGENTS.md` (also loaded via `CLAUDE.md`) describes the project, conventions and privacy rules for coding agents.
+Claude Code additionally finds project skills in `.claude/skills/` and subagents in `.claude/agents/`.
+The public site exposes an LLM-friendly summary at [`/llms.txt`](public/llms.txt).
