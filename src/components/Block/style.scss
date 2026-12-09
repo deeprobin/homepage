@@ -1,4 +1,5 @@
 .block {
+  box-sizing: border-box;
   width: 100%;
   padding: 2rem;
   border-radius: 4px;
@@ -9,7 +10,8 @@
   gap: 2rem;
 }
 .block-contents {
-  width: 50%;
+  flex: 1 1 50%;
+  min-width: 0;
   font-size: 16pt;
   display: flex;
   flex-direction: column;
@@ -17,6 +19,8 @@
 }
 
 .block-image-container {
+  flex: 1 1 50%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -24,6 +28,8 @@
 
   img {
     border-radius: 3px;
+    max-width: 100%;
+    height: auto;
   }
 }
 
@@ -70,6 +76,8 @@
     max-width: 100%;
 
     img {
+      flex: 1 1 0;
+      min-width: 0;
       width: 100%;
       object-fit: contain;
     }
