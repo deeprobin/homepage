@@ -1,8 +1,8 @@
 // @ts-check
 import sitemap from "@astrojs/sitemap";
 import solidJs from "@astrojs/solid-js";
-import compress from "astro-compress";
 import { defineConfig } from "astro/config";
+import compress from "astro-compress";
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({

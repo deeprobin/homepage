@@ -1,11 +1,11 @@
 import { Link } from "@kobalte/core/link";
 import { DotIcon, LeafIcon } from "lucide-solid";
 import {
-    FaBrandsGithub,
-    FaBrandsLinkedin,
-    FaBrandsStackOverflow,
-    FaBrandsXTwitter,
-    FaBrandsXing,
+  FaBrandsGithub,
+  FaBrandsLinkedin,
+  FaBrandsStackOverflow,
+  FaBrandsXing,
+  FaBrandsXTwitter,
 } from "solid-icons/fa";
 import "./style.scss";
 
@@ -13,24 +13,58 @@ const FIRST_YEAR = 2023;
 const currentYear = new Date().getFullYear();
 const copyrightYears = currentYear > FIRST_YEAR ? `${FIRST_YEAR}–${currentYear}` : `${FIRST_YEAR}`;
 
-export const Footer = () => <footer>
+export const Footer = () => (
+  <footer>
     <div>
-        <div><a href="https://lindnerit.io/" target="_blank" rel="noopener"><img src="/images/lindnerit_white.svg" alt="Lindner IT Branding" height="50" width="124" /></a></div>
+      <div>
+        <a href="https://lindnerit.io/" target="_blank" rel="noopener">
+          <img src="/images/lindnerit_white.svg" alt="Lindner IT Branding" height="50" width="124" />
+        </a>
+      </div>
     </div>
     <div>
-        <nav class="footer-nav">
-            <div><Link href="https://lindnerit.io/legal-details" title="Legal details">Legal details</Link></div>
-            <div><DotIcon size={16} /></div>
-            <div><Link href="https://lindnerit.io/privacy-policy" title="Privacy policy">Privacy policy</Link></div>
-        </nav>
-        <div class="copyright-notice">&copy; {copyrightYears} Robin Lindner. All rights reserved.</div>
-        <div class="sustainability-notice"><LeafIcon size={10} />&nbsp;This website is CO<sub>2</sub> neutral</div>
+      <nav class="footer-nav">
+        <div>
+          <Link href="https://lindnerit.io/legal-details" title="Legal details">
+            Legal details
+          </Link>
+        </div>
+        <div>
+          <DotIcon size={16} />
+        </div>
+        <div>
+          <Link href="https://lindnerit.io/privacy-policy" title="Privacy policy">
+            Privacy policy
+          </Link>
+        </div>
+      </nav>
+      <div class="copyright-notice">&copy; {copyrightYears} Robin Lindner. All rights reserved.</div>
+      <div class="sustainability-notice">
+        <LeafIcon size={10} />
+        &nbsp;This website is CO<sub>2</sub> neutral
+      </div>
     </div>
     <div class="social-media">
-        <Link href="https://www.linkedin.com/in/deeprobin/" title="LinkedIn" target="_blank" rel="noopener noreferrer"><FaBrandsLinkedin size={24} /></Link>
-        <Link href="https://www.xing.com/profile/Robin_Lindner10/" title="XING" target="_blank" rel="noopener noreferrer"><FaBrandsXing size={24} /></Link>
-        <Link href="https://x.com/_DeepRobin" title="X (formerly Twitter)" target="_blank" rel="noopener noreferrer"><FaBrandsXTwitter size={24} /></Link>
-        <Link href="https://github.com/deeprobin" title="GitHub" target="_blank" rel="noopener"><FaBrandsGithub size={24} /></Link>
-        <Link href="https://stackoverflow.com/users/7600021/robin-lindner" title="Stack Overflow" target="_blank" rel="noopener noreferrer"><FaBrandsStackOverflow size={24} /></Link>
+      <Link href="https://www.linkedin.com/in/deeprobin/" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+        <FaBrandsLinkedin size={24} />
+      </Link>
+      <Link href="https://www.xing.com/profile/Robin_Lindner10/" title="XING" target="_blank" rel="noopener noreferrer">
+        <FaBrandsXing size={24} />
+      </Link>
+      <Link href="https://x.com/_DeepRobin" title="X (formerly Twitter)" target="_blank" rel="noopener noreferrer">
+        <FaBrandsXTwitter size={24} />
+      </Link>
+      <Link href="https://github.com/deeprobin" title="GitHub" target="_blank" rel="noopener">
+        <FaBrandsGithub size={24} />
+      </Link>
+      <Link
+        href="https://stackoverflow.com/users/7600021/robin-lindner"
+        title="Stack Overflow"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <FaBrandsStackOverflow size={24} />
+      </Link>
     </div>
-</footer>;
+  </footer>
+);
