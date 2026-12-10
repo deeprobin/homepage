@@ -4,12 +4,12 @@ import image1 from "../assets/image-1.webp";
 import image2 from "../assets/image-2.webp";
 
 import { CompanyBlock } from "../components/CompanyBlock/CompanyBlock";
-import { VitaBlock } from "../components/VitaBlock/VitaBlock";
 import { Footer } from "../components/Footer/Footer";
 import { Header } from "../components/Header/Header";
 import { Hero } from "../components/Hero/Hero";
 import { SkillGrid } from "../components/SkillGrid/SkillGrid";
 import { Technologies } from "../components/Technologies/Technologies";
+import { VitaBlock } from "../components/VitaBlock/VitaBlock";
 import MinimalLayout from "../layouts/MinimalLayout.astro";
 import { MetaBuilder } from "../meta";
 
@@ -18,7 +18,7 @@ metaBuilder.title("The local host of Robin Lindner");
 metaBuilder.description(
   "Explore Robin Lindner's professional journey in the tech industry. Discover his impressive portfolio and dive into his wide range of skills in software development and entrepreneurship.",
   "Step into the world of Robin Lindner, a seasoned software developer and tech entrepreneur. Learn about his accomplishments and experience his passion for innovation.",
-  "Discover the professional landscape of Robin Lindner, where creativity meets technology. Delve into his contributions in the tech industry and his entrepreneurial ventures."
+  "Discover the professional landscape of Robin Lindner, where creativity meets technology. Delve into his contributions in the tech industry and his entrepreneurial ventures.",
 );
 metaBuilder.keywords([
   "Robin Lindner",
@@ -30,13 +30,29 @@ metaBuilder.keywords([
   "Bad Mergentheim",
   "Holzbronn",
 ]);
-metaBuilder.revisedAt(new Date());
-let siteUrl = new URL(Astro.url.pathname, Astro.site);
+metaBuilder.image(new URL("/images/portrait_square.jpg", Astro.site));
+const siteUrl = new URL("/", Astro.site).toString();
 metaBuilder.jsonld({
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Robin Lindner",
-  url: siteUrl.toString(),
+  url: siteUrl,
+});
+metaBuilder.jsonld({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Robin Lindner",
+  url: siteUrl,
+  image: new URL("/images/portrait_square.jpg", Astro.site).toString(),
+  jobTitle: "Software Developer",
+  worksFor: { "@type": "Organization", name: "Lindner IT", url: "https://lindnerit.io" },
+  sameAs: [
+    "https://www.linkedin.com/in/deeprobin/",
+    "https://www.xing.com/profile/Robin_Lindner10/",
+    "https://x.com/_DeepRobin",
+    "https://github.com/deeprobin",
+    "https://stackoverflow.com/users/7600021/robin-lindner",
+  ],
 });
 
 const meta = metaBuilder.create();
@@ -56,20 +72,11 @@ const meta = metaBuilder.create();
   }
 
   .page {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
 
-  @media only screen and (max-width: 768px) {
-    #company {
-      height: 200vh;
-    }
-
-    #skills {
-      height: 200vh;
-    }
-  }
 
   h2 {
     font-size: 32pt;

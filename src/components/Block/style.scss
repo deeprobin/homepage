@@ -1,4 +1,5 @@
 .block {
+  box-sizing: border-box;
   width: 100%;
   padding: 2rem;
   border-radius: 4px;
@@ -9,7 +10,8 @@
   gap: 2rem;
 }
 .block-contents {
-  width: 50%;
+  flex: 1 1 50%;
+  min-width: 0;
   font-size: 16pt;
   display: flex;
   flex-direction: column;
@@ -17,6 +19,8 @@
 }
 
 .block-image-container {
+  flex: 1 1 50%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -24,17 +28,19 @@
 
   img {
     border-radius: 3px;
+    max-width: 100%;
+    height: auto;
   }
 }
 
 .block-comment {
-  font-family: "Open Sans";
+  font-family: "Open Sans", sans-serif;
   font-weight: 300;
   margin-bottom: 0;
 }
 
 .block-title {
-  font-family: "Sarabun";
+  font-family: "Sarabun", sans-serif;
   font-size: 32pt;
   font-weight: 600;
   margin-top: 0;
@@ -42,7 +48,6 @@
 }
 
 .block-button {
-  margin-top: 0;
   display: flex;
   flex-direction: row;
   gap: 0.5rem;
@@ -71,6 +76,8 @@
     max-width: 100%;
 
     img {
+      flex: 1 1 0;
+      min-width: 0;
       width: 100%;
       object-fit: contain;
     }
@@ -82,7 +89,7 @@
   }
 
   .block-title {
-    font-family: "Sarabun";
+    font-family: "Sarabun", sans-serif;
     font-size: 28pt;
     font-weight: 600;
     margin-top: 0;

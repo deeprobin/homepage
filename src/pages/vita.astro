@@ -9,7 +9,7 @@ metaBuilder.title("Vita - Robin Lindner");
 metaBuilder.description(
   "Delve into the detailed professional journey of Robin Lindner, a seasoned software developer. Experience his growth and achievements in the tech industry.",
   "Immerse yourself in Robin Lindner's professional history, highlighting his technological expertise and entrepreneurial endeavours. See how he's making his mark in the tech industry.",
-  "Delve into the detailed professional journey of Robin Lindner, a seasoned software developer and successful entrepreneur. Experience his growth and achievements in the tech industry."
+  "Delve into the detailed professional journey of Robin Lindner, a seasoned software developer and successful entrepreneur. Experience his growth and achievements in the tech industry.",
 );
 metaBuilder.keywords([
   "Professional History",
@@ -18,7 +18,6 @@ metaBuilder.keywords([
   "Tech Industry",
   "Robin Lindner",
 ]);
-metaBuilder.revisedAt(new Date());
 
 const meta = metaBuilder.create();
 ---
@@ -27,12 +26,14 @@ const meta = metaBuilder.create();
   article {
     margin-left: 6rem;
     margin-right: 6rem;
+    margin-bottom: 4rem;
   }
 
-  .page {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
+  @media only screen and (max-width: 768px) {
+    article {
+      margin-left: 2rem;
+      margin-right: 2rem;
+    }
   }
 
   h2 {
@@ -48,56 +49,71 @@ const meta = metaBuilder.create();
       <h2>Professional Experience</h2>
       <div>
         <h3>Founder and Software Developer, Lindner IT</h3>
-        <h4>February 2023 - Present</h4>
-        Founded Lindner IT with a goal to provide custom software development solutions
-        for complex processes, mobile app development to increase corporate productivity,
-        and web development utilizing a variety of frameworks and CMSs. I personally
-        manage all aspects of the business, including software operations, maintenance,
-        and customer service, ensuring client satisfaction is at the forefront.
+        <h4>February 2023 – Present</h4>
+        <p>
+          Founded Lindner IT with a goal to provide custom software development
+          solutions for complex processes, mobile app development to increase
+          corporate productivity, and web development utilizing a variety of
+          frameworks and CMSs. I personally manage all aspects of the business,
+          including software operations, maintenance, and customer service,
+          ensuring client satisfaction is at the forefront.
+        </p>
       </div>
       <div>
-        <h3>Software Developer, Würth Industrie Service GmbH & Co. KG</h3>
+        <h3>Software Developer, Würth Industrie Service GmbH &amp; Co. KG</h3>
         <h4>
-          February 2023 - Present; September 2020 - February 2023 in
-          apprenticeship
+          February 2023 – Present; September 2020 – February 2023 as an
+          apprentice
         </h4>
-        As a key member of Würth Industrie Service's IT team, I'm heavily involved
-        in our transition to cloud-based resources. My current primary responsibility
-        is pioneering our new print architecture project, aiming to modernize the
-        label printing process by eliminating the need for printer drivers.
+        <p>
+          As a key member of Würth Industrie Service's IT team, I'm heavily
+          involved in our transition to cloud-based resources. My current
+          primary responsibility is pioneering our new print architecture
+          project, aiming to modernize the label printing process by
+          eliminating the need for printer drivers.
+        </p>
       </div>
     </section>
     <section id="voluntary-experience">
       <h2>Voluntary Experience</h2>
       <div>
-        <h3>Open Source Contributer, .NET Foundation</h3>
-        In addition to my work, I actively contribute to open-source projects, specifically
-        within the .NET Foundation. I take pride in submitting pull requests to the
-        Base Class Library (BCL) and .NET Runtime (CoreCLR).
+        <h3>Open Source Contributor, .NET Foundation</h3>
+        <p>
+          In addition to my work, I actively contribute to open-source
+          projects, specifically within the .NET Foundation. I take pride in
+          submitting pull requests to the Base Class Library (BCL) and the .NET
+          Runtime (CoreCLR).
+        </p>
       </div>
     </section>
     <section id="education">
-      <h3>Education</h3>
+      <h2>Education</h2>
       <ul>
         <li>
-          Computer Science Expert (Subject Area: Software Development), IHK
-          Certified (2023)
+          IT Specialist for Application Development (Fachinformatiker für
+          Anwendungsentwicklung), IHK certified (2023)
         </li>
         <li>
-          Ausbildung Fachinformatiker für Anwendungsentwicklung, Würth Industrie
-          Service GmbH & Co. KG (2020 - 2023)
+          Apprenticeship as IT Specialist for Application Development, Würth
+          Industrie Service GmbH &amp; Co. KG (2020 – 2023)
         </li>
       </ul>
     </section>
     <section id="skills-and-interests">
-      <h3>Skills and interests</h3>
-      Expert in software development, architecture, and web design. Proficient in
-      Solid, Vue, React, WordPress, WooCommerce, Shopify, and Adobe Commerce. Passionate
-      about cloud computing, and grid and volunteer computing.
+      <h2>Skills and Interests</h2>
+      <p>
+        Expert in software development, architecture, and web design.
+        Proficient in Solid, Vue, React, WordPress, WooCommerce, Shopify, and
+        Adobe Commerce. Passionate about cloud computing, and grid and volunteer
+        computing.
+      </p>
     </section>
     <section id="future-goals">
-      I aim to expand Lindner IT, growing our client and employee base, and
-      delivering exceptional client satisfaction.
+      <h2>Future Goals</h2>
+      <p>
+        I aim to expand Lindner IT, growing our client and employee base, and
+        delivering exceptional client satisfaction.
+      </p>
     </section>
   </article>
   <Footer />
