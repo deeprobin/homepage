@@ -6,6 +6,7 @@
 
 - [Home](https://deeprobin.de/): Introduction, company, skills and technologies
 - [Vita](https://deeprobin.de/vita/): Professional experience, voluntary work and education
+- [Privacy policy](https://deeprobin.de/privacy/): Data processing on this website
 
 ## Profile
 
@@ -24,4 +25,4 @@
 ## Legal
 
 - [Legal details](https://lindnerit.io/legal-details)
-- [Privacy policy](https://lindnerit.io/privacy-policy)
+- [Privacy policy](https://deeprobin.de/privacy/)

@@ -1,0 +1,240 @@
+---
+import { Footer } from "../components/Footer/Footer";
+import { Header } from "../components/Header/Header";
+import MinimalLayout from "../layouts/MinimalLayout.astro";
+import { MetaBuilder } from "../meta";
+
+// Update this date whenever the content of the privacy policy changes.
+const LAST_UPDATED = "10 December 2026";
+
+const metaBuilder = new MetaBuilder();
+metaBuilder.title("Privacy Policy - Robin Lindner");
+metaBuilder.description(
+  "Privacy policy of deeprobin.de: which personal data is processed when you visit the website of Robin Lindner, for what purpose, and which rights you have.",
+);
+metaBuilder.keywords(["Privacy Policy", "Data Protection", "GDPR", "Robin Lindner"]);
+
+const meta = metaBuilder.create();
+---
+
+<style>
+  article {
+    margin-left: 6rem;
+    margin-right: 6rem;
+    margin-bottom: 4rem;
+    max-width: 60rem;
+    line-height: 1.5;
+  }
+
+  @media only screen and (max-width: 768px) {
+    article {
+      margin-left: 2rem;
+      margin-right: 2rem;
+    }
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1rem 0;
+  }
+
+  th,
+  td {
+    border: 1px solid #d4d4d8;
+    padding: 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+
+  .cookie-settings-button {
+    appearance: none;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    background-color: hsl(200 98% 39%);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
+<MinimalLayout {meta}>
+  <Header client:load />
+  <article class="privacy">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: {LAST_UPDATED}</p>
+    <p>
+      This privacy policy explains which personal data is processed when you visit <strong>deeprobin.de</strong>
+      (this website), for what purposes, on which legal basis, and which rights you have under the General Data Protection
+      Regulation (GDPR) and the German Telecommunications Digital Services Data Protection Act (TDDDG).
+    </p>
+
+    <h2 id="controller">1. Controller</h2>
+    <p>
+      The controller responsible for data processing on this website is:
+      <br />
+      Robin Lindner
+      <br />
+      Email: <a href="mailto:info@lindnerit.io">info@lindnerit.io</a>
+      <br />
+      Postal address: see the <a href="https://lindnerit.io/legal-details">legal details (Impressum)</a>.
+    </p>
+    <p>
+      You can contact me at the address above with any questions about data protection or to exercise your rights.
+    </p>
+
+    <h2 id="hosting">2. Hosting and server log files</h2>
+    <p>
+      This website is hosted on Firebase Hosting, a service of Google Ireland Limited, Gordon House, Barrow Street,
+      Dublin 4, Ireland ("Google"). When you open the website, your browser automatically transmits data that is
+      technically required to deliver the pages, in particular your IP address, the date and time of the request, the
+      requested URL, the referrer URL, the amount of data transferred and information about your browser and operating
+      system. The hosting provider processes this data in server log files.
+    </p>
+    <p>
+      Purpose: delivering the website and ensuring its security and stability. Legal basis: Art. 6(1)(f) GDPR. My
+      legitimate interest is the secure and reliable provision of the website. Google processes the data on my behalf
+      under a data processing agreement (Art. 28 GDPR). Data may also be processed by Google LLC in the USA. Google LLC
+      is certified under the EU-U.S. Data Privacy Framework, on the basis of which the European Commission has adopted
+      an adequacy decision (Art. 45 GDPR).
+    </p>
+
+    <h2 id="local-storage">3. Storing your cookie choice</h2>
+    <p>
+      To remember your choice in the cookie dialog, this website stores the following entries in your browser's local
+      storage: <code>popup-open</code>, <code>cookies-set</code>, <code>cookies-performance</code> and
+      <code>cookies-functional</code>. They contain only your choice (true/false) and are not transmitted to me
+      or to third parties. Storing them is strictly necessary to provide the cookie dialog you requested (§ 25(2)
+      No. 2 TDDDG). The legal basis for the processing is Art. 6(1)(c) GDPR in conjunction with Art. 7(1) GDPR
+      (proof of consent) and Art. 6(1)(f) GDPR. You can delete the entries at any time in your browser settings.
+    </p>
+
+    <h2 id="consent">4. Analytics services (only with your consent)</h2>
+    <p>
+      The following services are only loaded if you have agreed to them in the cookie dialog. Without your consent,
+      this website does not establish any connection to these providers. The legal basis is your consent pursuant
+      to Art. 6(1)(a) GDPR and § 25(1) TDDDG. You can withdraw your consent at any time with effect for the future
+      via
+    </p>
+    <p>
+      <button type="button" class="cookie-settings-button" data-cookie-settings>Open cookie settings</button>
+    </p>
+    <p>or via the "Cookie settings" link at the bottom of every page.</p>
+
+    <h3 id="firebase">4.1 Firebase Performance Monitoring and Google Analytics for Firebase</h3>
+    <p>
+      Category in the cookie dialog: <em>Performance &amp; analytics</em>. Provider: Google Ireland Limited, Gordon
+      House, Barrow Street, Dublin 4, Ireland.
+    </p>
+    <p>
+      I use these services to measure the loading performance of this website and to understand how it is used (for
+      example, which pages are visited and from which kind of device). For this purpose, information such as your IP
+      address, device and browser information, screen resolution, language, the pages you visit, page load times,
+      an installation identifier and, for Google Analytics, cookies (such as <code>_ga</code> and <code>_ga_*</code>)
+      are processed and stored on your device.
+    </p>
+    <p>
+      Data may be transferred to Google LLC in the USA. Google LLC is certified under the EU-U.S. Data Privacy
+      Framework. More information:
+      <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google privacy policy</a>
+      and <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank"
+        >Privacy and Security in Firebase</a
+      >.
+    </p>
+
+    <h3 id="clarity">4.2 Microsoft Clarity</h3>
+    <p>
+      Category in the cookie dialog: <em>Usage analytics</em>. Provider: Microsoft Ireland Operations Limited, One
+      Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland.
+    </p>
+    <p>
+      Microsoft Clarity records how visitors interact with this website (for example, clicks, mouse movements,
+      scrolling and the content displayed) and creates aggregated heatmaps and session recordings. I use this
+      information to improve the usability of the website. For this purpose, cookies (such as <code>_clck</code> and
+      <code>_clsk</code>) are stored on your device, and usage data, device and browser information and your IP
+      address are transmitted to Microsoft.
+    </p>
+    <p>
+      Data may be transferred to Microsoft Corporation in the USA. Microsoft Corporation is certified under the
+      EU-U.S. Data Privacy Framework. More information:
+      <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer" target="_blank"
+        >Microsoft privacy statement</a
+      >
+      and
+      <a href="https://learn.microsoft.com/clarity/setup-and-installation/privacy-disclosure" rel="noopener noreferrer"
+        target="_blank">Clarity privacy disclosure</a
+      >.
+    </p>
+
+    <h2 id="fonts">5. Fonts and other content</h2>
+    <p>
+      All fonts, images and scripts are served from this website itself. No content is loaded from external content
+      delivery networks such as Google Fonts.
+    </p>
+
+    <h2 id="links">6. Links to other websites and social networks</h2>
+    <p>
+      This website contains plain links to other websites, for example to Lindner IT, LinkedIn, XING, X, GitHub and
+      Stack Overflow. No data is transmitted to these providers until you click a link. After that, the privacy
+      policy of the respective provider applies.
+    </p>
+
+    <h2 id="contact">7. Contact by email</h2>
+    <p>
+      If you contact me by email, I process the data you provide (such as your email address, your name and the
+      content of your message) in order to answer your request. The legal basis is Art. 6(1)(b) GDPR if your request
+      relates to a contract or pre-contractual measures, and otherwise Art. 6(1)(f) GDPR (legitimate interest in
+      answering enquiries). I delete the data once it is no longer required, unless statutory retention obligations
+      apply.
+    </p>
+
+    <h2 id="retention">8. Storage period</h2>
+    <p>
+      Unless a specific storage period is stated above, personal data is stored only for as long as it is needed for
+      the respective purpose, or until you withdraw your consent, and is then deleted, unless statutory retention
+      obligations apply.
+    </p>
+
+    <h2 id="rights">9. Your rights</h2>
+    <p>You have the following rights regarding your personal data:</p>
+    <ul>
+      <li>Right of access (Art. 15 GDPR)</li>
+      <li>Right to rectification (Art. 16 GDPR)</li>
+      <li>Right to erasure (Art. 17 GDPR)</li>
+      <li>Right to restriction of processing (Art. 18 GDPR)</li>
+      <li>Right to data portability (Art. 20 GDPR)</li>
+      <li>Right to withdraw your consent at any time with effect for the future (Art. 7(3) GDPR)</li>
+    </ul>
+    <p>
+      <strong>Right to object (Art. 21 GDPR):</strong> Where processing is based on Art. 6(1)(f) GDPR, you have the
+      right to object to it at any time on grounds relating to your particular situation.
+    </p>
+    <p>
+      You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), in
+      particular in the EU member state of your habitual residence, your place of work or the place of the alleged
+      infringement.
+    </p>
+
+    <h2 id="obligation">10. Obligation to provide data and automated decision-making</h2>
+    <p>
+      You are not obliged to provide personal data. Without the technically required data, however, the website
+      cannot be delivered. No automated decision-making, including profiling, within the meaning of Art. 22 GDPR takes
+      place.
+    </p>
+
+    <h2 id="changes">11. Changes to this privacy policy</h2>
+    <p>
+      I update this privacy policy when the website or the legal requirements change. The current version is always
+      available on this page.
+    </p>
+  </article>
+  <Footer />
+</MinimalLayout>

@@ -21,6 +21,21 @@ footer {
   }
 }
 
+.footer-link-button {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: gray;
+  }
+}
+
 .footer-nav {
   display: flex;
   flex-direction: row;
@@ -32,11 +47,6 @@ footer {
 .copyright-notice {
   margin-top: 1.5rem;
   font-size: 12pt;
-  text-align: center;
-}
-
-.sustainability-notice {
-  font-size: 10pt;
   text-align: center;
 }
 

@@ -5,9 +5,9 @@ import { useStore } from "@nanostores/solid";
 import { createSignal } from "solid-js";
 import {
   cookiePopupOpenAtom,
+  cookieSettingsRequestedAtom,
   cookiesSetAtom,
   functionalCookiesEnabledAtom,
-  marketingCookiesEnabledAtom,
   performanceCookiesEnabledAtom,
 } from "../../local-storage";
 import "./style.scss";
@@ -15,7 +15,11 @@ import "./switch.scss";
 import "./button.scss";
 
 export const CookieDialog = () => {
-  const $dialogOpen = useStore(cookiePopupOpenAtom);
+  const $choicePending = useStore(cookiePopupOpenAtom);
+  const $settingsRequested = useStore(cookieSettingsRequestedAtom);
+  // Do not cover the privacy policy with the dialog, so it can be read before deciding.
+  const isPrivacyPage = window.location.pathname.startsWith("/privacy");
+  const dialogOpen = () => $settingsRequested() || ($choicePending() && !isPrivacyPage);
 
   const [performanceCookiesEnabled, setPerformanceCookiesEnabled] = createSignal(
     cookiesSetAtom.get() ? performanceCookiesEnabledAtom.get() : false,
@@ -23,21 +27,18 @@ export const CookieDialog = () => {
   const [functionalCookiesEnabled, setFunctionalCookiesEnabled] = createSignal(
     cookiesSetAtom.get() ? functionalCookiesEnabledAtom.get() : false,
   );
-  const [marketingCookiesEnabled, setMarketingCookiesEnabled] = createSignal(
-    cookiesSetAtom.get() ? marketingCookiesEnabledAtom.get() : false,
-  );
 
   const useCookies = () => {
     performanceCookiesEnabledAtom.set(performanceCookiesEnabled());
     functionalCookiesEnabledAtom.set(functionalCookiesEnabled());
-    marketingCookiesEnabledAtom.set(marketingCookiesEnabled());
 
     cookiesSetAtom.set(true);
     cookiePopupOpenAtom.set(false);
+    cookieSettingsRequestedAtom.set(false);
   };
 
   return (
-    <Dialog modal={true} open={$dialogOpen()}>
+    <Dialog modal={true} open={dialogOpen()}>
       <Dialog.Portal>
         <Dialog.Overlay class="dialog__overlay" />
         <div class="dialog__positioner">
@@ -49,10 +50,11 @@ export const CookieDialog = () => {
               Welcome to my website.
               <br />
               <br />
-              We use cookies to provide you with the best possible experience on our website. You can decide for
-              yourself which cookies you want to allow. For more information, please see our{" "}
-              <a href="https://lindnerit.io/privacy-policy" title="Privacy policy">
-                Privacy Policy
+              Apart from what is technically required, this website only uses analytics services if you agree. You can
+              change your choice at any time via “Cookie settings” at the bottom of the page. For more information,
+              please see the{" "}
+              <a href="/privacy/" title="Privacy policy">
+                privacy policy
               </a>
               .
               <br />
@@ -69,21 +71,16 @@ export const CookieDialog = () => {
                   <Switch.Control class="switch__control">
                     <Switch.Thumb class="switch__thumb" />
                   </Switch.Control>
-                  <Switch.Label class="switch__label">Performance</Switch.Label>
+                  <Switch.Label class="switch__label">
+                    Performance &amp; analytics (Firebase, Google Analytics)
+                  </Switch.Label>
                 </Switch>
                 <Switch class="switch" checked={functionalCookiesEnabled()} onChange={setFunctionalCookiesEnabled}>
                   <Switch.Input class="switch__input" />
                   <Switch.Control class="switch__control">
                     <Switch.Thumb class="switch__thumb" />
                   </Switch.Control>
-                  <Switch.Label class="switch__label">Functional</Switch.Label>
-                </Switch>
-                <Switch class="switch" checked={marketingCookiesEnabled()} onChange={setMarketingCookiesEnabled}>
-                  <Switch.Input class="switch__input" />
-                  <Switch.Control class="switch__control">
-                    <Switch.Thumb class="switch__thumb" />
-                  </Switch.Control>
-                  <Switch.Label class="switch__label">Marketing</Switch.Label>
+                  <Switch.Label class="switch__label">Usage analytics (Microsoft Clarity)</Switch.Label>
                 </Switch>
               </div>
               <div class="cookie-button-group">
@@ -92,7 +89,6 @@ export const CookieDialog = () => {
                   onClick={() => {
                     setPerformanceCookiesEnabled(true);
                     setFunctionalCookiesEnabled(true);
-                    setMarketingCookiesEnabled(true);
 
                     setTimeout(useCookies, 300);
                   }}
@@ -107,7 +103,6 @@ export const CookieDialog = () => {
                   onClick={() => {
                     setPerformanceCookiesEnabled(false);
                     setFunctionalCookiesEnabled(false);
-                    setMarketingCookiesEnabled(false);
 
                     setTimeout(useCookies, 300);
                   }}
@@ -117,8 +112,8 @@ export const CookieDialog = () => {
               </div>
               <br />
               <div class="cookie-links">
-                <a href="https://lindnerit.io/privacy-policy" title="Privacy Policy">
-                  Privacy Policy
+                <a href="/privacy/" title="Privacy policy">
+                  Privacy policy
                 </a>
                 <a href="https://lindnerit.io/legal-details" title="Legal details">
                   Legal details

@@ -19,6 +19,7 @@ description: Update the visible content of the homepage (vita, skills, technolog
 | Footer, social links, copyright       | `src/components/Footer/Footer.tsx`                 |
 | Title, description, keywords, JSON-LD | frontmatter of `src/pages/*.astro` (`MetaBuilder`) |
 | Summary for LLMs/AI crawlers          | `public/llms.txt`                                  |
+| Privacy policy                        | `src/pages/privacy.astro` (update `LAST_UPDATED`)  |
 
 ## Steps
 

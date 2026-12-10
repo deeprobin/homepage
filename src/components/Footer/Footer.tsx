@@ -1,5 +1,5 @@
 import { Link } from "@kobalte/core/link";
-import { DotIcon, LeafIcon } from "lucide-solid";
+import { DotIcon } from "lucide-solid";
 import {
   FaBrandsGithub,
   FaBrandsLinkedin,
@@ -33,16 +33,21 @@ export const Footer = () => (
           <DotIcon size={16} />
         </div>
         <div>
-          <Link href="https://lindnerit.io/privacy-policy" title="Privacy policy">
+          <Link href="/privacy/" title="Privacy policy">
             Privacy policy
           </Link>
         </div>
+        <div>
+          <DotIcon size={16} />
+        </div>
+        <div>
+          {/* Handled by src/cookie-settings.ts, because the footer is rendered without hydration. */}
+          <button type="button" class="footer-link-button" data-cookie-settings>
+            Cookie settings
+          </button>
+        </div>
       </nav>
       <div class="copyright-notice">&copy; {copyrightYears} Robin Lindner. All rights reserved.</div>
-      <div class="sustainability-notice">
-        <LeafIcon size={10} />
-        &nbsp;This website is CO<sub>2</sub> neutral
-      </div>
     </div>
     <div class="social-media">
       <Link href="https://www.linkedin.com/in/deeprobin/" title="LinkedIn" target="_blank" rel="noopener noreferrer">

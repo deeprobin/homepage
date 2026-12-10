@@ -17,7 +17,9 @@ Check and report (file:line, problem, suggested wording):
    Flag them as questions for the owner – never guess facts.
 4. Tone: professional, first person on the vita, no exaggerated marketing claims. Flag legally sensitive claims
    (e.g. environmental claims such as "CO₂ neutral", which EU and German law restrict) for the owner to decide.
-5. SEO: every page has a unique title (≤ 60 chars) and description (≤ 160 chars); headings are in order
+5. Privacy policy (`src/pages/privacy.astro`): every service loaded in `src/firebase.ts`, `src/clarity.ts`
+   and the layout is described, the localStorage keys match `src/local-storage.ts`, links work.
+6. SEO: every page has a unique title (≤ 60 chars) and description (≤ 160 chars); headings are in order
    (one `h1`, then `h2`, …); images have meaningful `alt` text.
 
 Return a concise list grouped by severity (must fix / should fix / question for the owner). Do not edit files.

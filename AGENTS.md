@@ -7,7 +7,7 @@ Guidance for AI coding agents (Claude Code, Codex, Copilot, Cursor, …) working
 Personal homepage of Robin Lindner, served at <https://deeprobin.de> via Firebase Hosting.
 Static site built with **Astro 7** and **SolidJS 1.9** islands, UI primitives from **Kobalte 0.13**.
 
-- `src/pages/` – routes (`index.astro`, `vita.astro`). Page metadata is built with `MetaBuilder` from `src/meta.ts`.
+- `src/pages/` – routes (`index.astro`, `vita.astro`, `privacy.astro`). Page metadata is built with `MetaBuilder` from `src/meta.ts`.
 - `src/layouts/MinimalLayout.astro` – the only layout: `<head>`, favicons, cookie dialog, tracking scripts.
 - `src/components/<Name>/<Name>.tsx` + `style.scss` – Solid components, one folder each.
 - `src/local-storage.ts` – persisted cookie-consent atoms (nanostores).
@@ -45,12 +45,15 @@ preview channel.
 
 ## Privacy and consent (important)
 
-The site is operated from Germany (GDPR/TTDSG). Tracking code must not run before the visitor opts in:
+The site is operated from Germany (GDPR/TDDDG). Tracking code must not run before the visitor opts in:
 
 - Firebase Analytics/Performance only when `performanceCookiesEnabledAtom` is `true`.
 - Microsoft Clarity only when `functionalCookiesEnabledAtom` is `true`.
-- New third-party scripts, fonts or embeds need a consent category and an update of the privacy policy
-  (hosted on lindnerit.io, not in this repo). Prefer self-hosting (e.g. Fontsource) over CDNs.
+- New third-party scripts, fonts or embeds need a consent category **and** an update of the privacy policy in
+  `src/pages/privacy.astro` (bump its `LAST_UPDATED`). Prefer self-hosting (e.g. Fontsource) over CDNs.
+- The privacy policy lists the localStorage keys from `src/local-storage.ts`; keep both in sync.
+- Visitors reopen the cookie dialog via any element with `data-cookie-settings` (`src/cookie-settings.ts`).
+- The legal notice (Impressum) is hosted at lindnerit.io/legal-details.
 
 The Firebase web config in `src/firebase.ts` is public by design and not a secret.
 
